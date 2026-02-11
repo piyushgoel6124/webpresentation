@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperSpace Presentation Template</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="presentation">
+        <!-- Slide 1: Problem Statement and Team Details -->
+        <div class="slide" id="slide-1">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Problem Statement and Team Details</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="main-layout">
+                    <div class="details-pane">
+                        <div class="detail-item">
+                            <span class="label">Theme:</span>
+                            <div class="value-box-text">OPEN INNOVATION</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Problem Statement:</span>
+                            <div class="value-box-text">Military and security drones fail under electronic warfare</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Team Name:</span>
+                            <div class="value-box-text">VizoFlyers</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Team Leader Name:</span>
+                            <div class="value-box-text">Piyush Goel</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Institute Name:</span>
+                            <div class="value-box-text">impact X impact MEERUT</div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Members:</span>
+                            <div class="value-box-text">Siddhi Tyagi, Vishal Verma, Aditya Nayak, Aarohi Mishra</div>
+                        </div>
+                    </div>
+                    <div class="image-pane">
+                        <div class="oval-image-container">
+                            <!-- Placeholder for astronaut image or similar -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Methodology -->
+        <div class="slide" id="slide-2">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Problem and Solution</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="prob-sol-layout">
+                    <!-- Left Pane: Bullets -->
+                    <div class="text-pane">
+                        <div class="text-section">
+                            <div class="text-section-header">Existing drones become ineffective in GPS-denied and
+                                RF-contested environments.</div>
+                            <ul>
+                                <li>Easily disabled by jamming or spoofing</li>
+                                <li>Detectable due to continuous RF communication</li>
+                                <li>Unreliable in urban, forested, or disaster scenarios</li>
+                                <li>High operational risk in defense and emergency missions</li>
+                            </ul>
+                        </div>
+                        <div class="text-section">
+                            <div class="text-section-header highlight-green">NAVision delivers jam-proof, low-signature
+                                autonomous navigation.</div>
+                            <ul>
+                                <li>Operates without GPS or continuous RF links</li>
+                                <li>Uses vision-based localization for reliable autonomy</li>
+                                <li>Stealth operation with minimal electromagnetic footprint</li>
+                                <li>Applicable to defense, disaster response, and logistics</li>
+                                <li>Low-cost hardware enables rapid deployment and scaling</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Pane: Diagrams -->
+                    <div class="diagram-pane">
+                        <div class="diagram-box red">
+                            <div class="box-item">[ GPS Satellite ] ✖</div>
+                            <div>Jammed</div>
+                            <div class="arrow-v">↓</div>
+                            <div class="box-item">[ Drone ]</div>
+                            <div class="arrow-v">↑</div>
+                            <div class="box-item">[ RF Controller ] ✖</div>
+                            <div>Jammed / Tracked</div>
+                        </div>
+
+                        <div class="diagram-box green">
+                            <div class="box-item">[ Pre-Mapped Terrain Image ]</div>
+                            <div class="arrow-v">↑</div>
+                            <div class="box-item">[ NAVision Drone ]</div>
+                            <div class="arrow-v">↓</div>
+                            <div class="box-item">[ Downward Camera + Our Visual Navigation System (proprietary) ]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Methodology & Implementation -->
+        <div class="slide" id="slide-3">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Methodology & Implementation</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="methodology-container">
+                    <div class="methodology-item">
+                        <span class="meth-num">1.</span>
+                        <div class="meth-content"><b>Pre-Mission Mapping</b> - Load high-resolution terrain imagery into
+                            onboard memory</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">2.</span>
+                        <div class="meth-content"><b>Vision Data Acquisition</b> - Downward-facing monocular camera
+                            captures continuous ground imagery (IR mode enabled for low-light conditions)</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">3.</span>
+                        <div class="meth-content"><b>Feature Extraction & Matching</b> - Extract visual features from
+                            live camera feed & match features with pre-mapped terrain images</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">4.</span>
+                        <div class="meth-content"><b>Localization & Motion Estimation</b> - Estimate position using
+                            image-to-map correlation & apply optical flow to compute velocity and displacement</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">5.</span>
+                        <div class="meth-content"><b>Autonomous Control Loop</b> - Convert estimated position into
+                            control commands & PID controller maintains stable flight and trajectory. No GPS or RF
+                            control required during mission</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">6.</span>
+                        <div class="meth-content"><b>Fail-Safe Handling</b> - Temporary loss of visual features →
+                            inertial + optical flow fallback. Re-localize once visual match is restored</div>
+                    </div>
+                    <div class="methodology-item">
+                        <span class="meth-num">7.</span>
+                        <div class="meth-content"><b>Low-Battery Fail-Safe & Recovery</b> - When battery reaches a
+                            critical level, the drone performs a controlled self-landing -> a transmitter is activated
+                            after landing -> the drone broadcasts its location for easy recovery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Technology Used -->
+        <div class="slide" id="slide-4">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Technology Used</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="tech-stack-container">
+                    <div class="tech-grid">
+                        <h2 class="tech-grid-header">Hardware Stack</h2>
+                        <h2 class="tech-grid-header">Software Stack</h2>
+
+                        <div class="tech-grid-item">Raspberry Pi 4 (compute + control)</div>
+                        <div class="tech-grid-item">Image stitching and map alignment engine</div>
+
+                        <div class="tech-grid-item">Monocular downward-facing camera (IR capable)</div>
+                        <div class="tech-grid-item">Optical flow-based velocity estimation</div>
+
+                        <div class="tech-grid-item">Quadrotor frame with motors and ESCs</div>
+                        <div class="tech-grid-item">Vision-to-coordinate transformation</div>
+
+                        <div class="tech-grid-item">Li-Po battery optimized for endurance</div>
+                        <div class="tech-grid-item">PID-based flight control</div>
+
+                        <div class="tech-grid-item">IMU sensors for stabilization</div>
+                        <div class="tech-grid-item">Autonomous mission execution logic</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Flowchart & Supporting Images -->
+        <div class="slide" id="slide-5">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Flowchart & Supporting Images</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="split-layout" style="gap: 40px; height: 100%; overflow: hidden;">
+                    <!-- Left Column: Image -->
+                    <div class="column"
+                        style="flex: 1; border: 1px solid rgba(0,0,0,0.1); padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.5); border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); height: 100%;">
+                        <div
+                            style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0;">
+                            <img src="hs/prototype.jpg"
+                                style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); border: 1px solid rgba(0,0,0,0.1);">
+                        </div>
+                        <p
+                            style="font-size: 32px; font-weight: 300; margin-top: 20px; color: #111; text-transform: uppercase; letter-spacing: 3px; text-align: center; flex-shrink: 0;">
+                            Early Prototype Hardware</p>
+                    </div>
+
+                    <!-- Right Column: Flowchart Image -->
+                    <div class="column"
+                        style="flex: 1; border: 1px solid rgba(0,0,0,0.1); padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.5); border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); height: 100%;">
+                        <div
+                            style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0;">
+                            <img src="hs/fc.png"
+                                style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.05);">
+                        </div>
+                        <p
+                            style="font-size: 32px; font-weight: 300; margin-top: 20px; color: #111; text-transform: uppercase; letter-spacing: 3px; text-align: center; flex-shrink: 0;">
+                            System Flowchart</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Feasibility and Market Use -->
+        <div class="slide" id="slide-6">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Feasibility and Market Use</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="tech-stack-container"
+                    style="display: flex; flex-direction: row; gap: 50px; padding: 40px 60px; align-items: stretch;">
+                    <!-- Left Column: Feasibility -->
+                    <div style="flex: 1; display: flex; flex-direction: column;">
+                        <h2 class="tech-grid-header" style="width: 100%; margin-bottom: 30px;">Feasibility</h2>
+                        <div style="display: flex; flex-direction: column; gap: 25px;">
+                            <div class="tech-grid-item" style="font-size: 30px;">Uses low-cost, off-the-shelf hardware
+                            </div>
+                            <div class="tech-grid-item" style="font-size: 30px;">Fully onboard operation, no external
+                                signals required</div>
+                            <div class="tech-grid-item" style="font-size: 30px;">Works in GPS-denied and RF-noisy
+                                environments</div>
+                            <div class="tech-grid-item" style="font-size: 30px;">Easy to scale with better sensors and
+                                compute</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Market Use -->
+                    <div style="flex: 1.2; display: flex; flex-direction: column;">
+                        <h2 class="tech-grid-header" style="width: 100%; margin-bottom: 30px;">Market Use</h2>
+                        <div style="display: flex; flex-direction: column; gap: 30px;">
+                            <div class="tech-grid-item" style="font-size: 26px;">
+                                <span><b>Defense & National Security:</b> Engineered for high-stakes stealth
+                                    surveillance, tactical reconnaissance, and automated border patrol along pre-defined
+                                    paths in hostile or signal-jammed territories. The system's complete independence
+                                    from GPS, GLONASS, or any external RF signals makes it virtually invisible to
+                                    electronic detection and immune to signal jamming. This ensures that the drone can
+                                    successfully navigate complex border terrains and execute mission-critical
+                                    reconnaissance.</span>
+                            </div>
+                            <div class="tech-grid-item" style="font-size: 26px;">
+                                <span><b>Disaster Response:</b> A rapid-response solution for environments where
+                                    communication towers and GPS are destroyed. Utilizing thermal/IR tracking, it
+                                    mapping disaster zones and locates survivors in thick smoke or complete
+                                    darkness.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Conclusion -->
+        <div class="slide" id="slide-7">
+            <img src="hs/watermark.png" class="watermark-bg">
+            <div class="header">
+                <img src="hs/miet.png" alt="Hackspace Logo" class="logo-left">
+                <h1 class="slide-title">Conclusion</h1>
+                <img src="hs/impact.png" alt="impact Logo" class="logo-right">
+            </div>
+            <div class="content">
+                <div class="conclusion-container">
+                    <div class="conclusion-quote">
+                        “A low-cost, jam-proof autonomous drone for environments where GPS and RF fail.”
+                    </div>
+                    <ul class="conclusion-list">
+                        <li>NAVision demonstrates a practical solution to GPS and RF dependency in drones</li>
+                        <li>Enables autonomous navigation in denied and hostile environments</li>
+                        <li>Uses vision-based localization with onboard processing</li>
+                        <li>Applicable to both defense and civil missions</li>
+                        <li>Low-cost architecture allows rapid development and scalability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function updateSlide(n) {
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.style.display = (i + 1 === n) ? 'block' : 'none';
+            });
+            currentSlide = n;
+        }
+
+        // Initialize
+        updateSlide(1);
+
+        // For Playwright integration
+        window.totalSlides = totalSlides;
+        window.updateSlide = updateSlide;
+
+        // Manual Navigation
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides) updateSlide(currentSlide + 1);
+            }
+            if (e.key === 'ArrowLeft') {
+                if (currentSlide > 1) updateSlide(currentSlide - 1);
+            }
+        });
+    </script>
+</body>
+
+</html>

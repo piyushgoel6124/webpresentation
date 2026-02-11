@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pdf
+temp_slide_*.pdf
+node_modules/
+.DS_Store

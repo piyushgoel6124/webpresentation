@@ -1,0 +1,645 @@
+:root {
+    --page-width: 1920px;
+    --page-height: 1080px;
+    --margin: 30px;
+    --logo-size: 200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f0f0;
+    /* Gray bg for preview, slides will be white */
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+#presentation {
+    width: var(--page-width);
+    height: var(--page-height);
+    margin: 0 auto;
+}
+
+.slide {
+    width: var(--page-width);
+    height: var(--page-height);
+    background-color: white;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    /* Controlled by JS */
+}
+
+.watermark-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 1080px;
+    /* 1080p height as requested */
+    width: auto;
+    opacity: 0.2;
+    z-index: 1;
+    /* Behind content but above bg */
+    pointer-events: none;
+}
+
+.header {
+    position: absolute;
+    top: var(--margin);
+    left: var(--margin);
+    right: var(--margin);
+    height: var(--logo-size);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+}
+
+.slide-title {
+    font-size: 54px;
+    font-weight: 800;
+    margin: 0;
+    color: #000;
+    text-transform: uppercase;
+    flex: 1;
+    /* Take up space between logos */
+}
+
+.logo-left,
+.logo-right {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    object-fit: contain;
+}
+
+.content {
+    position: relative;
+    z-index: 5;
+    /* Adjust padding since title is in header now */
+    padding: calc(var(--margin) + var(--logo-size) + 40px) var(--margin) var(--margin) var(--margin);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Layout helpers */
+.main-layout {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.details-pane {
+    flex: 2;
+    /* Relative width vs image */
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    background: transparent;
+    padding-top: 60px;
+    /* Move text lower */
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.label {
+    font-weight: 300;
+    /* Lighter weight */
+    font-size: 30px;
+    width: 320px;
+    flex-shrink: 0;
+    color: #444;
+}
+
+.value-box-text {
+    font-weight: 400;
+    /* Lighter weight */
+    font-size: 34px;
+    color: #000;
+    line-height: 1.3;
+}
+
+.image-pane {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.oval-image-container {
+    width: 650px;
+    height: 650px;
+    border-radius: 30px;
+    border: none;
+    background-color: #e5e7eb;
+    /* Placeholder color */
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Slide 2 Specific Styles */
+.prob-sol-layout {
+    display: flex;
+    gap: 30px;
+    flex: 1;
+    height: 100%;
+}
+
+.text-pane {
+    flex: 2.2;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 60px 80px;
+    background: rgba(255, 255, 255, 0.5);
+    /* Unified transparency */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 30px;
+    border-radius: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+.diagram-pane {
+    flex: 1;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.5);
+    /* Unified transparency */
+    border-radius: 40px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.text-section-header {
+    font-size: 36px;
+    font-weight: 300;
+    /* Light weight */
+    line-height: 1.4;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.text-section ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.text-section li {
+    font-size: 30px;
+    font-weight: 400;
+    /* Light weight */
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 45px;
+    color: #333;
+}
+
+.text-section li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-size: 50px;
+    top: -12px;
+    /* Center with first line of 30px text */
+    line-height: 1;
+}
+
+.diagram-box {
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    font-size: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.diagram-box.red {
+    background-color: #a52a2a;
+    /* Brownish Red as in image */
+    border: 2px solid #800000;
+}
+
+.diagram-box.green {
+    background-color: #8fb65e;
+    /* Olive Green as in image */
+    border: 2px solid #6b8e23;
+}
+
+.box-item {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 5px;
+    margin: 2px 0;
+}
+
+/* Slide 3: Methodology List Styles */
+.methodology-container {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 60px 80px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    /* Unified transparency */
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.methodology-item {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    font-size: 30px;
+    /* matched tech page */
+    font-weight: 400;
+    /* light weight */
+    line-height: 1.5;
+}
+
+.meth-num {
+    font-weight: 300;
+    font-size: 36px;
+    min-width: 50px;
+    color: #2563eb;
+}
+
+.meth-content {
+    font-weight: 500;
+}
+
+.meth-title {
+    font-weight: 800;
+}
+
+.split-boxes {
+    display: flex;
+    line-height: 1.4;
+    display: flex;
+    gap: 15px;
+}
+
+.methodology-item b {
+    font-weight: 800;
+}
+
+.tech-stack-container {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 40px 60px;
+    /* Reduced from 60px */
+    flex: 1;
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+    min-height: 0;
+    /* Allow container to shrink */
+}
+
+/* Subtle vertical divider */
+.tech-stack-container::after {
+    content: "";
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    left: 50%;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, #ccc, transparent);
+}
+
+/* Precisely aligned Grid Layout for Tech & Feasibility */
+.tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 80px;
+    width: 100%;
+    padding: 20px 40px;
+}
+
+.tech-grid-header {
+    font-size: 52px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #111;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 12px;
+    text-align: center;
+    grid-column: span 1;
+}
+
+.tech-grid-item {
+    font-size: 28px;
+    /* Reduced from 34px to prevent overflow */
+    font-weight: 400;
+    color: #333;
+    line-height: 1.3;
+    position: relative;
+    padding-left: 55px;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 2px;
+}
+
+.tech-grid-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #2563eb;
+    font-size: 50px;
+    /* Scaled down slightly */
+    top: -10px;
+    /* Realignment for 28px font */
+    line-height: 1;
+}
+
+.conclusion-container {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 40px 60px;
+    /* Reduced from 60px 80px */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.conclusion-quote {
+    font-size: 40px;
+    /* Reduced from 48px */
+    font-weight: 300;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+.conclusion-list {
+    list-style: none;
+    padding-left: 30px;
+}
+
+.conclusion-list li {
+    font-size: 30px;
+    /* Reduced from 34px */
+    font-weight: 400;
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 60px;
+    color: #333;
+}
+
+.conclusion-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-size: 55px;
+    top: -12px;
+    /* Realignment for 30px font */
+    line-height: 1;
+}
+
+.split-layout {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.align-left {
+    text-align: left;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.box {
+    border: 2px solid #000;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+/* Vertical Flowchart Styles (Slide 5-Premium) */
+.flow-v-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+
+.flow-v-node {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 15px 25px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    font-weight: 400;
+    font-size: 18px;
+    /* Increased from 14px */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    min-width: 250px;
+    color: #333;
+    line-height: 1.3;
+}
+
+.flow-v-node b {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #2563eb;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.flow-v-arrow {
+    width: 2px;
+    height: 20px;
+    background: #2563eb;
+    position: relative;
+    opacity: 0.6;
+}
+
+.flow-v-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #2563eb;
+}
+
+.flow-v-branch {
+    display: flex;
+    justify-content: center;
+    gap: 120px;
+    /* Increased gap */
+    width: 100%;
+}
+
+.flow-v-split-arrows {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 370px;
+    /* Matched to node-center distance */
+    position: relative;
+}
+
+.flow-v-split-arrows::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 370px;
+    height: 2px;
+    background: rgba(37, 99, 235, 0.6);
+    z-index: 0;
+}
+
+.flow-v-split-arrows .flow-v-arrow {
+    background: #000;
+    z-index: 1;
+}
+
+.flow-item {
+    background: white;
+    border: 3px solid #000;
+    border-radius: 10px;
+    padding: 10px 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.1);
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flow-item.problem {
+    border-color: #d32f2f;
+}
+
+.flow-item.solution {
+    border-color: #388e3c;
+}
+
+.h-arrow {
+    width: 100%;
+    height: 3px;
+    background: #000;
+    position: relative;
+}
+
+.h-arrow::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid #000;
+}
+
+.h-arrow.left::after {
+    left: -8px;
+    right: auto;
+    border-left: none;
+    border-right: 8px solid #000;
+}
+
+.v-arrow-down {
+    width: 3px;
+    height: 30px;
+    background: #000;
+    position: relative;
+    grid-column: span 1;
+    justify-self: center;
+}
+
+.v-arrow-down::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #000;
+}
+
+.sub-item {
+    font-size: 11px;
+    font-weight: 400;
+    margin-top: 4px;
+    color: #444;
+}
+
+.highlight-red {
+    color: #d32f2f;
+    font-weight: 700;
+}
+
+.highlight-green {
+    color: #388e3c;
+    font-weight: 700;
+}
+
+.section-label {
+    grid-column: 1 / -1;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 20px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 3px solid #000;
+}
+
+@media print {
+    body {
+        margin: 0;
+        background-color: white;
+    }
+
+    .slide {
+        /* Remove !important to allow JS control during capture */
+        display: block;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+    }
+}

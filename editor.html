@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIET-AI Impact Summit | Design Studio</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-editor: #0f172a;
+            --panel-bg: #1e293b;
+            --panel-border: #334155;
+            --text-main: #f1f5f9;
+            --accent: #38bdf8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-editor);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--panel-bg);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--panel-border);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--panel-border);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        #toolbar {
+            width: 72px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--panel-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0;
+            gap: 1.5rem;
+        }
+
+        .tool-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: transparent;
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover,
+        .tool-btn.active {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent);
+        }
+
+        .tool-btn i {
+            font-size: 1.25rem;
+            font-style: normal;
+        }
+
+        #sidebar {
+            width: 300px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--panel-border);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-panel {
+            padding: 1.25rem;
+            display: none;
+        }
+
+        .sidebar-panel.active {
+            display: block;
+        }
+
+        .panel-header {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #viewport {
+            flex: 1;
+            background-color: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #canvas-wrapper {
+            box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+            background-color: white;
+            position: relative;
+            transform-origin: center;
+            flex-shrink: 0;
+        }
+
+        #presentation-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Canva-like manipulation styles */
+        .canva-element {
+            position: absolute !important;
+            cursor: move;
+            user-select: none;
+        }
+
+        .canva-element:hover {
+            outline: 1px solid var(--accent);
+        }
+
+        .canva-element.selected {
+            outline: 3px solid var(--accent);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 50;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .canva-element.selected .delete-btn {
+            display: flex;
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+            width: 1920px;
+            height: 1080px;
+            background: white;
+            overflow: hidden;
+        }
+
+        #loading-overlay,
+        #raw-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(2, 6, 23, 0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #334155;
+            border-top: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .drop-zone {
+            border: 2px dashed var(--panel-border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .drop-zone:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+            color: var(--accent);
+        }
+
+        .slide-thumb {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #0f172a;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .slide-thumb.active {
+            border-color: var(--accent);
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">MIET IMPACT SUMMIT STUDIO</div>
+        <div class="header-actions">
+            <span id="slide-indicator" style="font-size: 0.8rem; color: #94a3b8; margin-right: 1rem;">Slide 1 / 1</span>
+            <button class="btn-secondary" onclick="prevSlide()">←</button>
+            <button class="btn-secondary" onclick="nextSlide()">→</button>
+            <div style="width: 1px; height: 24px; background: var(--panel-border); margin: 0 0.5rem;"></div>
+            <button class="btn-primary" onclick="exportPDF()">
+                <i>↓</i> Export PDF
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div id="toolbar">
+            <div class="tool-btn active" onclick="showPanel('slides')"><i>📑</i><span>Slides</span></div>
+            <div class="tool-btn" onclick="showPanel('text')"><i>T</i><span>Text</span></div>
+            <div class="tool-btn" onclick="showPanel('media')"><i>🖼️</i><span>Media</span></div>
+            <div class="tool-btn" onclick="openRawModal()"><i>{ }</i><span>Code</span></div>
+        </div>
+
+        <div id="sidebar">
+            <div id="panel-slides" class="sidebar-panel active">
+                <div class="panel-header">Your Presentation</div>
+                <div id="thumb-list"></div>
+                <button class="btn-secondary" style="width:100%; margin-top: 1rem;" onclick="addNewSlide()">+ New
+                    Slide</button>
+            </div>
+
+            <div id="panel-text" class="sidebar-panel">
+                <div class="panel-header">Add Text</div>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div class="drop-zone" onclick="addText('heading')">
+                        <h2 style="margin:0; font-size: 1.25rem;">Add Heading</h2>
+                    </div>
+                    <div class="drop-zone" onclick="addText('subheading')">
+                        <h3 style="margin:0; font-size: 1rem;">Add Subheading</h3>
+                    </div>
+                    <div class="drop-zone" onclick="addText('body')">
+                        <p style="margin:0; font-size: 0.8rem;">Add body text</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-media" class="sidebar-panel">
+                <div class="panel-header">Upload Images</div>
+                <label class="drop-zone" style="display: block;">
+                    <input type="file" id="image-upload" hidden accept="image/*">
+                    <i>☁️</i>
+                    <p style="margin: 0.5rem 0 0; font-size: 0.875rem;">Upload Image<br><small>(Auto-Base64)</small></p>
+                </label>
+            </div>
+        </div>
+
+        <div id="viewport">
+            <!-- Hidden textarea to safely store initial HTML from server -->
+            <textarea id="initial-html-storage" style="display:none;">{{ initial_content | safe }}</textarea>
+
+            <div id="canvas-wrapper">
+                <div id="presentation-container">
+                    <!-- HTML content will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p style="margin-top: 1.5rem; font-weight: 600; color: white; letter-spacing: 0.05em;">SYNCHRONIZING CANVAS</p>
+    </div>
+
+    <div id="raw-modal">
+        <div
+            style="background: var(--panel-bg); padding: 2.5rem; border-radius: 1.5rem; width: 900px; max-width: 95%; border: 1px solid var(--panel-border); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            <h2 style="margin-top:0; color: var(--accent); font-size: 1.5rem; margin-bottom: 1.5rem;">Advanced Template
+                Editor</h2>
+            <textarea id="raw-input"
+                style="width: 100%; height: 500px; background: #020617; color: #38bdf8; border: 1px solid var(--panel-border); border-radius: 0.75rem; padding: 1.25rem; font-family: 'Fira Code', monospace; line-height: 1.5; resize: none; font-size: 0.9rem; margin-bottom: 1.5rem;"></textarea>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn-secondary" onclick="closeRawModal()" style="padding: 0.75rem 1.5rem;">Cancel
+                    Project</button>
+                <button class="btn-primary" onclick="applyRawHtml()"
+                    style="padding: 0.75rem 1.5rem; background: var(--accent); color: #020617;">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('presentation-container');
+        const initialHtml = document.getElementById('initial-html-storage').value;
+        let currentSlideIdx = 0;
+        let selectedElement = null;
+
+        function init(html) {
+            container.innerHTML = html;
+            container.querySelectorAll('script').forEach(s => s.remove());
+
+            // Ensure all elements in the imported HTML are manipulatable
+            refreshElements();
+            updateThumbnails();
+            showSlide(1);
+            updateScale();
+        }
+
+        function refreshElements() {
+            const selectors = ['.value-box-text', '.slide-title', '.label', 'li', '.conclusion-quote', '.meth-content', '.tech-grid-item', 'p', 'span', 'h1', 'h2', 'b', 'img', '.watermark-bg'];
+            container.querySelectorAll('.slide').forEach(slide => {
+                slide.querySelectorAll(selectors.join(',')).forEach(el => {
+                    if (!el.classList.contains('canva-element')) {
+                        el.classList.add('canva-element');
+
+                        const delBtn = document.createElement('div');
+                        delBtn.className = 'delete-btn';
+                        delBtn.innerHTML = '×';
+                        delBtn.onclick = (e) => { e.stopPropagation(); el.remove(); selectedElement = null; };
+                        el.appendChild(delBtn);
+
+                        if (el.tagName !== 'IMG' && (el.children.length === 1 || Array.from(el.childNodes).every(n => n.nodeType === Node.TEXT_NODE || n.nodeName === 'BR' || n.classList?.contains('delete-btn')))) {
+                            el.contentEditable = "true";
+                        }
+
+                        const style = window.getComputedStyle(el);
+                        if (style.position === 'static' || style.position === 'relative') {
+                            const rect = el.getBoundingClientRect();
+                            const slideRect = slide.getBoundingClientRect();
+                            el.style.left = (rect.left - slideRect.left) + 'px';
+                            el.style.top = (rect.top - slideRect.top) + 'px';
+                        }
+                    }
+                    addDraggable(el);
+                });
+            });
+        }
+
+        function addText(type) {
+            const slides = container.querySelectorAll('.slide');
+            if (slides.length === 0) return;
+            const currentSlide = slides[currentSlideIdx];
+
+            const el = document.createElement(type === 'heading' ? 'h1' : type === 'subheading' ? 'h2' : 'p');
+            el.innerText = type === 'heading' ? 'NEW HEADING' : type === 'subheading' ? 'New Subheading' : 'Enter text here...';
+            el.className = 'canva-element';
+            el.style.left = '960px'; // Center roughly
+            el.style.top = '540px';
+            el.style.transform = 'translate(-50%, -50%)';
+            el.style.color = '#000';
+            el.contentEditable = "true";
+
+            currentSlide.appendChild(el);
+            addDraggable(el);
+            selectElement(el);
+        }
+
+        document.getElementById('image-upload').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const slides = container.querySelectorAll('.slide');
+                const currentSlide = slides[currentSlideIdx];
+
+                const img = document.createElement('img');
+                img.src = event.target.result;
+                img.className = 'canva-element';
+                img.style.left = '50%';
+                img.style.top = '50%';
+                img.style.transform = 'translate(-50%, -50%)';
+                img.style.maxWidth = '500px';
+
+                currentSlide.appendChild(img);
+                addDraggable(img);
+                selectElement(img);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function addNewSlide() {
+            const nextIdx = container.querySelectorAll('.slide').length + 1;
+            const slide = document.createElement('div');
+            slide.className = 'slide';
+            slide.id = `slide-${nextIdx}`;
+            slide.innerHTML = `
+                <img src="hs/watermark.png" class="watermark-bg canva-element" style="opacity: 0.1; width: 100%; height: auto;">
+                <div class="header">
+                    <img src="hs/miet.png" class="logo-left canva-element" style="left: 30px; top: 30px; width: 200px;">
+                    <h1 class="slide-title canva-element" style="left: 50%; top: 60px; transform: translateX(-50%); font-size: 54px; font-weight: 800; text-transform: uppercase;">NEW SLIDE TITLE</h1>
+                    <img src="hs/impact.png" class="logo-right canva-element" style="right: 30px; top: 30px; width: 200px;">
+                </div>
+            `;
+            container.appendChild(slide);
+            refreshElements();
+            updateThumbnails();
+            showSlide(nextIdx);
+        }
+
+        function addDraggable(el) {
+            let isDragging = false;
+            let startX, startY, startLeft, startTop;
+
+            el.addEventListener('mousedown', function (e) {
+                // If clicking inside to edit text, don't drag immediately
+                if (document.activeElement === el && e.target === el) {
+                    // But if they clicked on the border/empty space, they might want to drag
+                }
+
+                selectElement(el);
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+
+                const style = window.getComputedStyle(el);
+                startLeft = parseInt(style.left) || 0;
+                startTop = parseInt(style.top) || 0;
+
+                document.addEventListener('mousemove', onMouseMove);
+                document.addEventListener('mouseup', onMouseUp);
+
+                // Only prevent default if not wanting to edit text
+                if (el.tagName === 'IMG' || el.tagName === 'DIV') e.preventDefault();
+            });
+
+            function onMouseMove(e) {
+                if (!isDragging) return;
+                const scale = parseFloat(document.getElementById('canvas-wrapper').style.transform.replace('scale(', '')) || 1;
+                const dx = (e.clientX - startX) / scale;
+                const dy = (e.clientY - startY) / scale;
+                el.style.left = `${startLeft + dx}px`;
+                el.style.top = `${startTop + dy}px`;
+                el.style.transform = 'none'; // Clear translate centering if moving
+            }
+
+            function onMouseUp() {
+                isDragging = false;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+        }
+
+        function selectElement(el) {
+            if (selectedElement) selectedElement.classList.remove('selected');
+            selectedElement = el;
+            selectedElement.classList.add('selected');
+        }
+
+        function showPanel(name) {
+            document.querySelectorAll('.sidebar-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`panel-${name}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function updateScale() {
+            const viewport = document.getElementById('viewport');
+            const wrapper = document.getElementById('canvas-wrapper');
+            const scale = Math.min((viewport.clientWidth - 100) / 1920, (viewport.clientHeight - 100) / 1080);
+            wrapper.style.transform = `scale(${scale})`;
+            wrapper.style.width = '1920px';
+            wrapper.style.height = '1080px';
+        }
+
+        function showSlide(n) {
+            const slides = container.querySelectorAll('.slide');
+            if (slides.length === 0) return;
+            slides.forEach((s, i) => s.style.display = (i + 1 === n) ? 'block' : 'none');
+            currentSlideIdx = n - 1;
+            document.getElementById('slide-indicator').innerText = `Slide ${n} / ${slides.length}`;
+            updateThumbnails();
+        }
+
+        function updateThumbnails() {
+            const list = document.getElementById('thumb-list');
+            list.innerHTML = '';
+            const slides = container.querySelectorAll('.slide');
+            slides.forEach((s, i) => {
+                const thumb = document.createElement('div');
+                thumb.className = `slide-thumb ${currentSlideIdx === i ? 'active' : ''}`;
+                thumb.innerText = `SLIDE ${i + 1}`;
+                thumb.onclick = () => showSlide(i + 1);
+                list.appendChild(thumb);
+            });
+        }
+
+        function nextSlide() {
+            const slides = container.querySelectorAll('.slide');
+            if (currentSlideIdx < slides.length - 1) showSlide(currentSlideIdx + 2);
+        }
+
+        function prevSlide() {
+            if (currentSlideIdx > 0) showSlide(currentSlideIdx);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Delete' || e.key === 'Backspace') {
+                if (selectedElement && document.activeElement !== selectedElement) {
+                    selectedElement.remove();
+                    selectedElement = null;
+                }
+            }
+            if (document.activeElement.contentEditable === "true") return;
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        function openRawModal() {
+            document.getElementById('raw-input').value = container.innerHTML;
+            document.getElementById('raw-modal').style.display = 'flex';
+        }
+        function closeRawModal() { document.getElementById('raw-modal').style.display = 'none'; }
+        function applyRawHtml() {
+            init(document.getElementById('raw-input').value);
+            closeRawModal();
+        }
+
+        async function exportPDF() {
+            const loading = document.getElementById('loading-overlay');
+            loading.style.display = 'flex';
+
+            const clone = container.cloneNode(true);
+            clone.querySelectorAll('.canva-element').forEach(el => {
+                el.classList.remove('canva-element', 'selected');
+                el.removeAttribute('contenteditable');
+            });
+
+            const fullHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <link rel="stylesheet" href="index.css">
+                    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { margin: 0; padding: 0; }
+                        #presentation { width: 1920px; height: 1080px; }
+                        .slide { display: none; background: white; width: 1920px; height: 1080px; position: relative; overflow: hidden; }
+                    </style>
+                </head>
+                <body>
+                    <div id="presentation">
+                        ${clone.innerHTML}
+                    </div>
+                </body>
+                </html>
+            `;
+
+            try {
+                const response = await fetch('/export', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ html: fullHtml })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = "Impact_Summit_Presentation.pdf";
+                    document.body.appendChild(a);
+                    a.click();
+                } else {
+                    alert("Export failed.");
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('resize', updateScale);
+        init(initialHtml);
+    </script>
+</body>
+
+</html>
